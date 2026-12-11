@@ -32,13 +32,20 @@ venue=st.radio("4. Where is the Party?",["Indoors","Outdoors","Play Park"])
 st.write("Selected Location:",venue)
 if st.button("✨Generate Party Ideas✨"):
     st.write("Your Selected Theme is:", theme)
-with st.spinner("Planng your Party, Please wait a Moment..."):
-    for i in range(3):
-        prompt=(f"Give {decoration_name[i]}Plan decoration ideas, cake ideas, and game ideas using{theme} and the budget is{budget} and there are {guests} guests, it is located {venue}")
-        response=client.chat.completions.create(model="openai/gpt-oss-20b", messages=[{"role": "user", "content": prompt}])
-        answer = response.choices[0].message.content
-        st.subheader("Your AI Birthday Plan")
-        st.write(answer)
-        with tabs[i]:
-            st.write(response.choices[0].message.content)
-        #st.write(response.output_text)
+    st.subheader("Your AI Birthday Plan")
+
+    with st.spinner("Planning your Party, Please wait a Moment..."):
+        for i in range(3):
+            prompt = (
+                f"Give ONLY {decoration_name[i]} ideas for a {theme} theme party. "
+                f"Do not include anything other than {decoration_name[i]} ideas. "
+                f"The budget is {budget} rupees and there are {guests} guests. "
+                f"The party is {venue}. Keep it short."
+            )
+            response = client.chat.completions.create(
+                model="openai/gpt-oss-20b",
+                messages=[{"role": "user", "content": prompt}]
+            )
+            answer = response.choices[0].message.content
+            with tabs[i]:
+                st.write(answer)
