@@ -1,0 +1,44 @@
+import streamlit as st
+from openai import OpenAI
+#@from grok import Grok
+st.markdown(
+    """
+    <style>
+    .stApp {
+        background-color: #FFB6C1;
+        }
+    div[data-testid="stSpinner"] > div > :first-child {
+    width: 60px !important;
+    height: 60px !important;
+}   
+    div[data-testid="stSpinner"] p {
+        font-size: 28px !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+client= OpenAI( api_key=st.secrets["GROQ_API_KEY"], base_url="https://api.groq.com/openai/v1" )
+tabs=st.tabs(["Cake Ideas🎂","Decoration Ideas🎈","Activity Ideas🎮"])
+decoration_name=["Cake Ideas🎂","Decoration Ideas🎈","Activity Ideas🎮"]
+st.title("Party Planner Studio")
+st.image("https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1000")
+st.write("Plan the Perfect Party")
+theme=st.text_input("1. What Theme is Your Party?:")
+st.write("Your Selected Theme is:", theme)
+budget=st.slider("2. Set Your Budget", min_value=100, max_value=5000)
+guests=st.number_input("3.Choose Your Number of Guests")
+venue=st.radio("4. Where is the Party?",["Indoors","Outdoors","Play Park"])
+st.write("Selected Location:",venue)
+if st.button("✨Generate Party Ideas✨"):
+    st.write("Your Selected Theme is:", theme)
+with st.spinner("Planng your Party, Please wait a Moment..."):
+    for i in range(3):
+        prompt=(f"Give {decoration_name[i]}Plan decoration ideas, cake ideas, and game ideas using{theme} and the budget is{budget} and there are {guests} guests, it is located {venue}")
+        response=client.chat.completions.create(model="openai/gpt-oss-20b", messages=[{"role": "user", "content": prompt}])
+        answer = response.choices[0].message.content
+        st.subheader("Your AI Birthday Plan")
+        st.write(answer)
+        with tabs[i]:
+            st.write(response.choices[0].message.content)
+        #st.write(response.output_text)
