@@ -36,12 +36,14 @@ if st.button("✨Generate Party Ideas✨"):
 
     with st.spinner("Planning your Party, Please wait a Moment..."):
         for i in range(3):
-            prompt = (
-                f"Give ONLY {decoration_name[i]} ideas for a {theme} theme party. "
-                f"Do not include anything other than {decoration_name[i]} ideas. "
-                f"The budget is {budget} rupees and there are {guests} guests. "
-                f"The party is {venue}. Keep it short."
-            )
+          prompt = (
+    f"Give ONLY {decoration_name[i]} ideas for a {theme} theme party. "
+    f"Do not include anything other than {decoration_name[i]} ideas. "
+    f"The budget is {budget} dollars and there are {guests} guests. "
+    f"The party is {venue}. "
+    f"Answer ONLY as a markdown table with 3 columns: Item, Approx Cost (₹), Notes. "
+    f"Give 4 to 5 rows. No text before or after the table."
+)
             response = client.chat.completions.create(
                 model="openai/gpt-oss-20b",
                 messages=[{"role": "user", "content": prompt}]
